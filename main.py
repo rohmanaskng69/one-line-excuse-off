@@ -23,6 +23,10 @@ OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 def main() -> None:
     # The grader reads the output as another user, so the folder must be
     # world-readable and the file world-readable too.
+    # Gate check: the competition accepts 1-180 UTF-8 characters. Assert
+    # before writing so a too-long or empty line fails loudly here instead
+    # of silently producing a rejected entry.
+    assert 1 <= len(EXCUSE) <= 180, f"excuse is {len(EXCUSE)} chars, gate is 1-180"
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     os.chmod(OUTPUT_DIR, 0o755)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
